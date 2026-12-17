@@ -111,7 +111,8 @@ if(T.kind==='hub'){
     html+=`<section class="panel ${i===0?'on':''}" data-panel="${i}">${body}</section>`;
   });
 }
-html+=`<footer><a class="wa" href="${PROFILE.whatsapp}" target="_blank" rel="noopener">${ic('wa')}Falar comigo no WhatsApp</a><div>${esc(PROFILE.name)} · ${new Date().getFullYear()}${T.kind!=='hub'?` · <a href="${T.hubUrl||'../'}">outras trilhas</a>`:''}</div></footer>`;
+const CTA=T.footerCta||{url:PROFILE.whatsapp,label:'Falar comigo no WhatsApp',icon:'wa'};
+html+=`<footer><a class="wa${T.footerCta?' dm':''}" href="${esc(CTA.url)}" target="_blank" rel="noopener">${ic(CTA.icon||'wa')}${esc(CTA.label)}</a><div>${esc(PROFILE.name)} · ${new Date().getFullYear()}${T.kind!=='hub'?` · <a href="${T.hubUrl||'../'}">outras trilhas</a>`:''}</div></footer>`;
 app.innerHTML=html;
 document.body.insertAdjacentHTML('beforeend',`<div class="sheet-bg" id="sbg"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><h3 id="sT"></h3><p id="sU"></p><div class="qrbox"><img id="sQ" alt="QR Code"></div><div class="row"><button class="btn sec" id="sCopy">${ic('copy')}Copiar</button><a class="btn pri" id="sOpen" target="_blank" rel="noopener">${ic('arrow')}Abrir</a></div></div><div class="toast" id="toast">${ic('check')}<span></span></div>`);
 
