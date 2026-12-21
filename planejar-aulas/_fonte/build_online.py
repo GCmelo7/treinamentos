@@ -45,7 +45,7 @@ js = rep(js, 'Tudo fica salvo neste aparelho.', 'Tudo fica salvo na sua conta.',
 # 1. scripts da versão online
 shell = rep(shell, '<style>{{CSS}}</style>',
   '<meta name="robots" content="noindex">\n<style>{{CSS}}</style>\n'
-  '<script src="config.js?v=2"></script>\n<script src="supabase.min.js?v=2"></script>\n<script src="sync.js?v=2"></script>', 'head')
+  '<script src="config.js?v=3"></script>\n<script src="supabase.min.js?v=3"></script>\n<script src="sync.js?v=3"></script>', 'head')
 
 html = shell.replace('{{CSS}}', css).replace('{{JS}}', js.replace('</script', '<\\/script'))
 open(os.path.join(out, 'index.html'), 'w').write(html)
