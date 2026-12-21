@@ -9,5 +9,6 @@ window.GUIA_CONFIG = {
   ESCOLA_NOME: 'Colégio Visão',
   OFICINA_ID: 'visao-2026-12',
   FACILITADOR: 'Gabriel Melo',
+  LINKEDIN: 'https://www.linkedin.com/in/gabriel-cmelo/',
   CONSENTIMENTO_VERSAO: '2026-12-21'
 };

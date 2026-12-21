@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f4f0e6">
 <meta name="robots" content="noindex">
 <title>Entrar · Planejar aulas como designer</title>
-<script src="config.js?v=1"></script>
-<script src="supabase.min.js?v=1"></script>
+<script src="config.js?v=2"></script>
+<script src="supabase.min.js?v=2"></script>
 <style>
 @font-face{font-family:'Jak';src:url(jak.woff2) format('woff2');font-weight:200 800;font-display:swap}
 :root{--ink:#0c2230;--dk:#0a202a;--mute:#56696a;--line:#d9d3c4;--paper:#f4f0e6;--card:#fffdf8;--lime:#c8f26b;--lime2:#e3f9b0;--teal2:#c9f1ec;--red:#b5452f}
@@ -49,7 +49,9 @@ input:focus,select:focus{border-color:var(--dk);box-shadow:0 0 0 3px var(--lime2
 .link{display:inline-block;margin-top:14px;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;padding:0;text-decoration:underline}
 .msg{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;margin-top:16px;font-weight:600}
 .msg.err{background:#f8e1da;color:var(--red)}.msg.ok{background:var(--lime2);color:var(--dk)}
-.foot{font-size:12px;color:var(--mute);text-align:center;padding:0 18px 26px}
+.foot{font-size:12.5px;color:var(--mute);text-align:center;padding:0 18px 26px}.foot a{color:var(--ink);font-weight:700}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:15.5px;font-weight:700;padding:12px;cursor:pointer}.gbtn:hover{border-color:var(--dk)}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:12px;color:var(--mute)}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
 .off{margin-top:14px;font-size:12.5px;color:var(--mute);text-align:center}
 [hidden]{display:none!important}
 @media(max-width:860px){.wrap{grid-template-columns:1fr;gap:22px;padding-top:0}.pts,.lead{display:none}h1{font-size:30px;margin-bottom:6px}.card{padding:22px 18px}}
@@ -88,7 +90,8 @@ input:focus,select:focus{border-color:var(--dk);box-shadow:0 0 0 3px var(--lime2
 
     <form id="f-up" novalidate>
      <h2>Crie seu acesso</h2>
-     <p class="sub">Leva menos de um minuto.</p>
+     <p class="sub">Só nome, e-mail e senha.</p>
+     <div class="gwrap" hidden><button class="gbtn" type="button" data-google><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar com Google</button><div class="or"><span>ou com e-mail</span></div></div>
      <label class="f" for="up-nome">Nome completo</label>
      <input id="up-nome" type="text" autocomplete="name" required>
      <label class="f" for="up-email">E-mail</label>
@@ -97,19 +100,11 @@ input:focus,select:focus{border-color:var(--dk);box-shadow:0 0 0 3px var(--lime2
      <div class="in"><input id="up-pass" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eye" data-eye="up-pass">Mostrar</button></div>
      <div class="hint">Mínimo de 6 caracteres.</div>
      <div data-perfil>
-      <label class="f" for="up-seg">Em que segmento você dá aula?</label>
-      <select id="up-seg" required>
-       <option value="">Escolha</option>
-       <option>Educação Infantil</option><option>Ensino Fundamental I</option><option>Ensino Fundamental II</option><option>Ensino Médio</option><option>Mais de um segmento</option><option>Coordenação ou gestão</option>
-      </select>
-      <label class="f" for="up-disc">Disciplina(s) <span class="opt">· opcional</span></label>
-      <input id="up-disc" type="text" placeholder="ex.: Matemática, Ciências" autocomplete="off">
       <div class="lgpd" id="lgpd">
-       <b>Quem vai ver o que você escrever</b>
        <span id="lgpd-txt"></span>
        <details><summary>Detalhes sobre seus dados (LGPD)</summary>
         <ul>
-         <li><b style="display:inline">O que guardamos:</b> nome, e-mail, segmento, disciplinas e os planejamentos que você fizer aqui, incluindo versões anteriores, para acompanhar a evolução.</li>
+         <li><b style="display:inline">O que guardamos:</b> nome, e-mail e os planejamentos que você fizer aqui, incluindo versões anteriores, para acompanhar a evolução.</li>
          <li><b style="display:inline">Para quê:</b> acompanhar a formação, apoiar o planejamento das aulas e melhorar a oficina. Qualquer uso fora do colégio será só de forma anônima e agregada.</li>
          <li><b style="display:inline">Base legal:</b> o seu consentimento (LGPD, art. 7º, I), que você pode retirar quando quiser.</li>
          <li><b style="display:inline">Seus direitos:</b> pedir uma cópia, a correção ou a exclusão dos seus dados, pela coordenação do colégio ou com o facilitador da oficina.</li>
@@ -117,7 +112,7 @@ input:focus,select:focus{border-color:var(--dk);box-shadow:0 0 0 3px var(--lime2
         </ul>
        </details>
       </div>
-      <label class="chk"><input type="checkbox" id="up-ok" required><span>Li e concordo. Não vou registrar nomes, fotos ou dados pessoais de alunos.</span></label>
+      <label class="chk"><input type="checkbox" id="up-ok" required><span>Concordo. Não vou registrar nomes ou dados de alunos.</span></label>
      </div>
      <button class="btn" type="submit" id="up-btn">Criar acesso e começar</button>
     </form>
@@ -125,6 +120,7 @@ input:focus,select:focus{border-color:var(--dk);box-shadow:0 0 0 3px var(--lime2
     <form id="f-in" novalidate hidden>
      <h2>Bem-vindo de volta</h2>
      <p class="sub">Entre para continuar de onde parou.</p>
+     <div class="gwrap" hidden><button class="gbtn" type="button" data-google><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button><div class="or"><span>ou com e-mail</span></div></div>
      <label class="f" for="in-email">E-mail</label>
      <input id="in-email" type="email" autocomplete="email" inputmode="email" required>
      <label class="f" for="in-pass">Senha</label>
@@ -156,13 +152,13 @@ input:focus,select:focus{border-color:var(--dk);box-shadow:0 0 0 3px var(--lime2
   </div>
  </main>
 </div>
-<p class="foot">Guia e plataforma desenvolvidos por Gabriel Melo · Oficina Planejar aulas como designer</p>
+<p class="foot">Plataforma desenvolvida por <a href="https://www.linkedin.com/in/gabriel-cmelo/" target="_blank" rel="noopener">Gabriel Melo</a> · Oficina Planejar aulas como designer</p>
 <script>
 (function(){
  const C=window.GUIA_CONFIG||{};const $=id=>document.getElementById(id);
  const ON=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase);
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- $('lgpd-txt').innerHTML='Seus planejamentos ficam guardados na sua conta e podem ser vistos pela <b style="display:inline">coordenação pedagógica'+(C.ESCOLA_NOME?' do '+esc(C.ESCOLA_NOME):' do colégio')+'</b> e por <b style="display:inline">'+esc(C.FACILITADOR||'o facilitador')+'</b>, facilitador da oficina. Não coletamos dados de alunos.';
+ $('lgpd-txt').innerHTML='Seus planejamentos ficam guardados na sua conta. '+(C.ESCOLA_NOME?'O <b style="display:inline">'+esc(C.ESCOLA_NOME)+'</b>':'A sua instituição')+' e <b style="display:inline">'+esc(C.FACILITADOR||'o facilitador')+'</b> podem consultá-los sempre que quiserem.';
  if(!ON){$('auth').hidden=true;$('local').hidden=false;return}
  const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'gpa-auth'}});
  const q=new URLSearchParams(location.search);
@@ -186,8 +182,8 @@ input:focus,select:focus{border-color:var(--dk);box-shadow:0 0 0 3px var(--lime2
  $('t-in').onclick=()=>show('f-in');$('t-up').onclick=()=>show('f-up');
  $('go-reset').onclick=()=>{$('rs-email').value=$('in-email').value;show('f-reset')};$('back-in').onclick=()=>show('f-in');
  function perfilRow(u,extra){return Object.assign({user_id:u.id,nome:extra.nome,email:u.email,escola_id:C.ESCOLA_ID||null,oficina_id:C.OFICINA_ID||null,segmento:extra.segmento||null,disciplinas:extra.disciplinas||null,consentimento_em:extra.consentimento_em,consentimento_versao:C.CONSENTIMENTO_VERSAO||'1'})}
- function readPerfil(){return{nome:$('up-nome').value.trim().replace(/\s+/g,' '),segmento:$('up-seg').value,disciplinas:$('up-disc').value.trim(),consentimento_em:new Date().toISOString()}}
- function checkPerfil(p){if(p.nome.length<3)return'Digite seu nome completo.';if(!p.segmento)return'Escolha o seu segmento.';if(!$('up-ok').checked)return'Para continuar, marque a concordância com o uso dos dados.';return''}
+ function readPerfil(){return{nome:$('up-nome').value.trim().replace(/\s+/g,' '),consentimento_em:new Date().toISOString()}}
+ function checkPerfil(p){if(p.nome.length<3)return'Digite seu nome completo.';if(!$('up-ok').checked)return'Para continuar, marque a concordância com o uso dos dados.';return''}
  $('f-in').onsubmit=async e=>{e.preventDefault();const email=$('in-email').value.trim(),password=$('in-pass').value;
   if(!okEmail(email))return msg('Digite um e-mail válido.');if(!password)return msg('Digite sua senha.');
   busy('f-in',true);const {error}=await sb.auth.signInWithPassword({email,password});busy('f-in',false);
@@ -211,14 +207,17 @@ input:focus,select:focus{border-color:var(--dk);box-shadow:0 0 0 3px var(--lime2
  $('f-new').onsubmit=async e=>{e.preventDefault();const password=$('nw-pass').value;if(password.length<6)return msg('A senha precisa ter pelo menos 6 caracteres.');
   busy('f-new',true);const {error}=await sb.auth.updateUser({password});busy('f-new',false);if(error)return msg(tr(error));
   msg('Senha alterada. Entrando…','ok');setTimeout(()=>location.href='index.html',700)};
+ const redirect=location.href.split('?')[0].split('#')[0]+'?next='+encodeURIComponent(next);
+ document.querySelectorAll('[data-google]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect,queryParams:{prompt:'select_account'}}});if(error){b.disabled=false;msg(tr(error))}});
+ fetch(C.SUPABASE_URL+'/auth/v1/settings',{headers:{apikey:C.SUPABASE_ANON_KEY}}).then(r=>r.json()).then(j=>{if(j&&j.external&&j.external.google)document.querySelectorAll('.gwrap').forEach(w=>w.hidden=false)}).catch(()=>{});
  let recovering=/type=recovery/.test(location.hash);
  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;show('f-new')}});
  sb.auth.getSession().then(({data})=>{const s=data&&data.session;
   if(recovering){show('f-new');return}
   if(perfilMode&&s){document.querySelectorAll('#f-up .in, #f-up [for=up-email], #f-up [for=up-pass], #up-email, #up-pass, #f-up .hint').forEach(el=>el.hidden=true);
    $('f-up').querySelector('h2').textContent='Complete seu cadastro';$('f-up').querySelector('.sub').textContent='Falta pouco: confirme seus dados para abrir o guia.';$('up-btn').textContent='Salvar e abrir o guia';
-   const md=s.user.user_metadata||{};$('up-nome').value=md.nome||'';show('f-up');return}
-  if(s){location.replace(next);return}
+   document.querySelectorAll('.gwrap').forEach(w=>w.remove());const md=s.user.user_metadata||{};$('up-nome').value=md.nome||md.full_name||md.name||'';show('f-up');return}
+  if(s){sb.from('pa_perfis').select('user_id').eq('user_id',s.user.id).maybeSingle().then(r=>{if(!r.error&&!r.data){location.replace('entrar.html?perfil=1&next='+encodeURIComponent(next))}else location.replace(next)},()=>location.replace(next));return}
   let known=false;try{known=!!(localStorage.getItem('gpa__meta')||localStorage.getItem('gpa__known'))}catch(_){}
   show(q.get('modo')==='entrar'||known?'f-in':'f-up')});
 })();

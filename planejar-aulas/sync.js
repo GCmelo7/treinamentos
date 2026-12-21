@@ -40,6 +40,7 @@
     var f = bootFn; bootFn = null;
     try { f() } catch (e) { console.error(e) }
     addAccountButton(); G.paint();
+    var dn = document.getElementById('dnav'); if (dn && !document.querySelector('#drawer .gpa-credit')) dn.insertAdjacentHTML('afterend', G.credit());
     if (ON && G.user) schedule(400);
   }
 
@@ -186,6 +187,8 @@
     });
   }
 
+  var LINKEDIN = C.LINKEDIN || 'https://www.linkedin.com/in/gabriel-cmelo/';
+  G.credit = function () { return '<p class="gpa-credit" style="font-size:12px;color:var(--mute);margin:18px 12px 8px;line-height:1.45">Plataforma desenvolvida por <a href="' + LINKEDIN + '" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">Gabriel Melo</a></p>' };
   var PERSON = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
   function addAccountButton() {
     if (!ON || !G.user || document.getElementById('contaBtn')) return;
@@ -198,11 +201,12 @@
   function openAccount() {
     var g = window.__guia || {}, p = G.perfil || {};
     var st = { ok: 'Tudo salvo na sua conta' + (G.at ? ' às ' + hhmm(G.at) : '') + '.', saving: 'Salvando…', off: 'Sem internet agora. Suas alterações estão guardadas neste aparelho e vão para a conta assim que a conexão voltar.', conectando: 'Conectando…' }[G.status] || '';
-    var html = '<h3>' + esc(p.nome || 'Minha conta') + '</h3><p class="muted small" style="margin:0 0 12px">' + esc(G.user.email) + (p.segmento ? ' · ' + esc(p.segmento) : '') + '</p>' +
+    var html = '<h3>' + esc(p.nome || 'Minha conta') + '</h3><p class="muted small" style="margin:0 0 12px">' + esc(G.user.email) + '</p>' +
       '<div class="card" style="box-shadow:inset 0 0 0 1.5px var(--line);margin:0 0 14px"><p class="small" style="margin:0">' + esc(st) + '</p><p class="small muted" style="margin:8px 0 0">O salvamento é automático: a cada alteração, o guia guarda no aparelho e envia para a sua conta. Você pode entrar de outro celular ou computador e continuar de onde parou.</p></div>' +
-      '<p class="small muted" style="margin:0 0 14px">Seus planejamentos podem ser vistos pela coordenação pedagógica ' + (C.ESCOLA_NOME ? 'do ' + esc(C.ESCOLA_NOME) + ' ' : '') + 'e por ' + esc(C.FACILITADOR || 'o facilitador') + ', como você autorizou no cadastro. Não registre nomes ou dados de alunos.</p>' +
+      '<p class="small muted" style="margin:0 0 14px">Seus planejamentos ficam guardados na sua conta. ' + (C.ESCOLA_NOME ? 'O ' + esc(C.ESCOLA_NOME) : 'A sua instituição') + ' e ' + esc(C.FACILITADOR || 'o facilitador') + ' podem consultá-los sempre que quiserem. Não registre nomes ou dados de alunos.</p>' +
       '<div class="row" style="display:flex;flex-wrap:wrap;gap:8px">' + (G.admin ? '<a class="btn l" href="painel.html">Painel da coordenação</a>' : '') +
-      '<button class="btn g" type="button" id="gpaSync">Salvar agora</button><button class="btn dan" type="button" id="gpaOut">Sair</button><button class="btn g" type="button" data-act="closesheet">Fechar</button></div>';
+      '<button class="btn g" type="button" id="gpaSync">Salvar agora</button><button class="btn dan" type="button" id="gpaOut">Sair</button><button class="btn g" type="button" data-act="closesheet">Fechar</button></div>' +
+      '<p class="small muted" style="margin:16px 0 0">Plataforma desenvolvida por <a href="' + LINKEDIN + '" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Gabriel Melo</a>.</p>';
     if (g.sheet) g.sheet(html); else return;
     document.getElementById('gpaOut').onclick = G.logout;
     document.getElementById('gpaSync').onclick = function () { push().then(function () { if (g.toast) g.toast(G.status === 'ok' ? 'Tudo salvo na sua conta.' : 'Sem internet. Fica no aparelho e envia depois.') }) };

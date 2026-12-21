@@ -687,9 +687,9 @@ details.ars[open] summary{border-bottom:1px solid var(--line)}
 .qgrid .btn svg{position:absolute;right:10px;top:10px}.qgrid .btn{position:relative}
 @media (max-width:420px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<script src="config.js?v=1"></script>
-<script src="supabase.min.js?v=1"></script>
-<script src="sync.js?v=1"></script>
+<script src="config.js?v=2"></script>
+<script src="supabase.min.js?v=2"></script>
+<script src="sync.js?v=2"></script>
 </head>
 <body>
 <a class="sr" href="#view">Pular para o conteúdo</a>
@@ -898,7 +898,7 @@ function navHTML(){
   h+=`<a href="#${v.id}" data-v="${v.id}"><span class="dot">${v.n?v.n:ic(v.i)}</span><span>${esc(v.s||v.t)}${v.ph!=null?'<br><span class="muted small">'+PHASES[v.ph]+'</span>':''}</span>${f?'<span class="fill">'+f+'</span>':''}</a>`});
  return h+'</div>';
 }
-function updNav(){$('#side').innerHTML='<nav class="nav" aria-label="Seções">'+navHTML()+'</nav>';$('#dnav').innerHTML=navHTML();markNav()}
+function updNav(){$('#side').innerHTML='<nav class="nav" aria-label="Seções">'+navHTML()+'</nav>'+(window.GuiaSync&&window.GuiaSync.credit?window.GuiaSync.credit():'');$('#dnav').innerHTML=navHTML();markNav()}
 function markNav(){const v=cur();$$('[data-v]').forEach(a=>{a.getAttribute('data-v')===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 let PEND='';function go(v,a){PEND=a||'';if(cur()===v&&location.hash){render()}else location.hash='#'+v}
 const cur=()=>{const h=(location.hash||'#inicio').slice(1).split('?')[0];return VIEWS.some(v=>v.id===h)?h:'inicio'};
@@ -975,7 +975,7 @@ V.inicio=()=>{
   <div class="card tape hl">${ic('target')}<div><h3 class="h">Sair com a aula pronta</h3><p class="small" style="margin:0">a primeira aula de fevereiro e a ficha para as aulas de conteúdo.</p></div></div>
  </div></section>
 
- <section class="sec"><div class="card dark"><h3 class="h" style="color:var(--lime)">Seus dados, sua conta</h3><p style="margin:0">Tudo o que você escreve é salvo automaticamente na sua conta e neste aparelho. Entre de outro celular ou computador e continue de onde parou. Sem internet, o guia segue salvando no aparelho e envia quando a conexão voltar. A coordenação do colégio e o facilitador da oficina podem ver seus planejamentos, como você autorizou no cadastro. Não registre nomes ou dados de alunos.</p></div></section>
+ <section class="sec"><div class="card dark"><h3 class="h" style="color:var(--lime)">Seus dados, sua conta</h3><p style="margin:0">Tudo o que você escreve é salvo automaticamente na sua conta e neste aparelho. Entre de outro celular ou computador e continue de onde parou. Sem internet, o guia segue salvando no aparelho e envia quando a conexão voltar. A sua instituição e o facilitador da oficina podem consultá-los sempre que quiserem. Não registre nomes ou dados de alunos.</p></div></section>
 
  <section class="sec cta-end"><div class="card big-cta tape t-lime"><h2 class="h">Pronto para começar?</h2><p class="muted" style="margin:0 0 18px">Primeiro os conceitos, depois o seu canvas.</p><div class="row"><a class="btn l xl" href="#conceitos">Começar ${ic('next')}</a><button class="btn o" type="button" data-openex="1">Ver o exemplo preenchido</button></div></div></section>`;
 };
