@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e6">
+<meta name="robots" content="noindex">
+<title>Painel · Planejar aulas como designer</title>
+<script src="config.js?v=1"></script>
+<script src="supabase.min.js?v=1"></script>
+<style>
+@font-face{font-family:'Jak';src:url(jak.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--ink:#0c2230;--dk:#0a202a;--mute:#56696a;--line:#d9d3c4;--paper:#f4f0e6;--card:#fffdf8;--lime:#c8f26b;--lime2:#e3f9b0;--yel:#fbe78f;--teal:#6fd8cc;--teal2:#c9f1ec;--red:#b5452f;--sh:0 1px 2px rgba(12,34,48,.06),0 6px 18px -8px rgba(12,34,48,.18)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Jak',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--paper);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:5;background:rgba(244,240,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;padding:10px 18px;max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.brand svg{width:34px;height:34px}
+.brand small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}.brand b{font-size:15px;font-weight:800}
+.sp{flex:1}.who{font-size:12.5px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;font-size:13.5px;background:var(--dk);color:#fff;cursor:pointer;text-decoration:none;min-height:38px}
+.btn.l{background:var(--lime);color:var(--dk);box-shadow:inset 0 0 0 2px var(--dk)}.btn.g{background:#e8e2d3;color:var(--dk)}
+main{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+.kick{display:inline-flex;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;background:var(--lime);color:var(--dk);border-radius:99px;padding:4px 11px;margin:0 0 10px}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.05;letter-spacing:-.025em;margin:0 0 6px;font-weight:800}
+.lead{color:var(--mute);margin:0 0 20px;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.st{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:14px 16px}
+.st b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.st span{font-size:12.5px;color:var(--mute)}
+.bars{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:16px;margin-bottom:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bars h3{margin:0 0 10px;font-size:14px}
+.bar{display:grid;grid-template-columns:170px 1fr 38px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.bar .t{height:12px;background:#ece6d7;border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--dk);border-radius:99px}
+.bar em{font-style:normal;font-weight:800;text-align:right}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.tools input[type=search],.tools select{font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink)}
+.tools input[type=search]{flex:1;min-width:220px}
+.tools label{font-size:13px;display:flex;gap:6px;align-items:center}
+.tbl{background:var(--card);border-radius:14px;box-shadow:var(--sh);overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #ece6d7;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap}
+tr.r{cursor:pointer}tr.r:hover td{background:#faf6ea}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 9px;background:#ece6d7}
+.pill.full{background:var(--lime)}.pill.del{background:#f8e1da;color:var(--red)}
+.dots{display:inline-flex;gap:3px}.dots i{width:9px;height:9px;border-radius:3px;background:#e4dece}.dots i.on{background:var(--dk)}
+.muted{color:var(--mute)}.small{font-size:12.5px}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.scrim{position:fixed;inset:0;background:rgba(10,32,42,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}.scrim.on{opacity:1;pointer-events:auto}
+.det{position:fixed;top:0;right:0;bottom:0;width:min(760px,100vw);background:var(--paper);z-index:10;transform:translateX(102%);transition:transform .25s;overflow:auto;padding:20px 22px 40px;box-shadow:-20px 0 40px -20px rgba(0,0,0,.35)}
+.det.on{transform:none}
+.det h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+.cv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.cv .b{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:10px 12px;min-height:110px}
+.cv .b small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:800;margin-bottom:4px}
+.cv .b p{margin:0;font-size:13.5px;white-space:pre-wrap}
+.cv .b.e{background:transparent;box-shadow:inset 0 0 0 1.5px dashed var(--line);border:1.5px dashed var(--line)}
+.sec{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:12px 14px;margin:10px 0}
+.sec h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.sec dl{display:grid;grid-template-columns:200px 1fr;gap:4px 12px;margin:0;font-size:13.5px}.sec dt{color:var(--mute)}.sec dd{margin:0;white-space:pre-wrap}
+.sec ul{margin:0;padding-left:18px;font-size:13.5px}
+.gate{max-width:520px;margin:60px auto;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:26px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.bars{grid-template-columns:1fr}.cv{grid-template-columns:repeat(2,1fr)}.bar{grid-template-columns:120px 1fr 30px}.sec dl{grid-template-columns:1fr}}
+@media print{.top,.tools,.scrim{display:none}.det{position:static;transform:none;width:auto;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+ <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0a202a"/><path d="M5 20l8-8 8 8-8 8z" fill="none" stroke="#c8f26b" stroke-width="2.2"/><path d="M19 20l8-8 8 8-8 8z" fill="#c8f26b"/></svg><span><small>Painel da coordenação</small><b>Planejar aulas como designer</b></span></a>
+ <span class="sp"></span><span class="who" id="who"></span>
+ <a class="btn g" href="index.html">Abrir o guia</a>
+</div></header>
+<main>
+ <div class="gate" id="gate"><p>Carregando…</p></div>
+ <div id="app" hidden>
+  <span class="kick" id="kick">Painel</span>
+  <h1>O que os professores estão planejando</h1>
+  <p class="lead">Cada linha é um canvas de um professor. Clique para ver o planejamento completo e como ele evoluiu. Os dados são vistos só por quem tem acesso a este painel.</p>
+  <div class="stats" id="stats"></div>
+  <div class="bars" id="bars"></div>
+  <div class="tools">
+   <input type="search" id="q" placeholder="Buscar professor, planejamento, problema, disciplina…" aria-label="Buscar">
+   <select id="fseg" aria-label="Segmento"><option value="">Todos os segmentos</option></select>
+   <select id="fblk" aria-label="Blocos"><option value="0">Qualquer andamento</option><option value="1">Com 1+ bloco</option><option value="8">Canvas completo (8/8)</option></select>
+   <label><input type="checkbox" id="fdel"> Mostrar apagados</label>
+   <span class="sp"></span>
+   <button class="btn g" type="button" id="csv">Exportar planilha (CSV)</button>
+   <button class="btn g" type="button" id="json">Exportar tudo (JSON)</button>
+   <button class="btn g" type="button" id="reload">Atualizar</button>
+  </div>
+  <div class="tbl"><table><thead><tr>
+   <th data-k="professor">Professor</th><th data-k="segmento">Segmento</th><th data-k="planejamento">Planejamento</th><th data-k="serie">Série</th><th data-k="disciplina">Disciplina</th><th data-k="b1_problema">Problema (bloco 1)</th><th data-k="blocos_preenchidos">Canvas</th><th data-k="atualizado_em">Atualizado</th>
+  </tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="small muted" id="semplano" style="margin-top:12px"></p>
+ </div>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside class="det" id="det" aria-hidden="true"></aside>
+<script>
+(function(){
+ const C=window.GUIA_CONFIG||{};const $=id=>document.getElementById(id);
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ if(!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase)){$('gate').innerHTML='<p>O banco de dados não está configurado (config.js).</p>';return}
+ const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'gpa-auth'}});
+ const BL=['Problema','Aluno','Causa','Desafio','Solução','A aula','Evidência','Recursos e riscos'];
+ const FICHA=[['prof','Professor(a)'],['disc','Disciplina'],['serie','Série / turma'],['data','Data da aula'],['conteudo','Conteúdo ou habilidade (BNCC)'],['problema','Problema'],['causa','Causa'],['desafio','Desafio'],['ideia','Ideia'],['ac','Começo'],['am','Meio'],['af','Fim'],['evid','Evidência'],['nivel','Níveis'],['mudaria','Na próxima vez, eu mudaria'],['mural','Na primeira aula de fevereiro, eu vou']];
+ let rows=[],perfis=[],sortK='atualizado_em',sortD=-1;
+ const fmt=d=>d?new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+ const dots=n=>'<span class="dots" title="'+n+' de 8 blocos">'+Array.from({length:8},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span>';
+ async function init(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){location.replace('entrar.html?modo=entrar&next=index.html');return}
+  const a=await sb.from('pa_admins').select('escola_id,papel').eq('user_id',session.user.id).maybeSingle();
+  if(a.error||!a.data){$('gate').innerHTML='<h2>Acesso restrito</h2><p class="muted">Este painel é só para a coordenação e o facilitador. Se você deveria ter acesso, peça ao facilitador para liberar a sua conta ('+esc(session.user.email)+').</p><p><a class="btn" href="index.html">Voltar ao guia</a></p>';return}
+  $('who').textContent=session.user.email+' · '+(a.data.papel==='facilitador'?'facilitador':'coordenação');
+  $('kick').textContent=a.data.escola_id?(C.ESCOLA_NOME||a.data.escola_id):'Todas as escolas';
+  await load();
+ }
+ async function load(){
+  $('gate').hidden=false;$('gate').innerHTML='<p>Carregando…</p>';
+  const [v,p]=await Promise.all([sb.from('pa_vw_planejamentos').select('*').order('atualizado_em',{ascending:false}).limit(5000),sb.from('pa_perfis').select('user_id,nome,email,segmento,disciplinas,escola_id,criado_em').limit(5000)]);
+  if(v.error||p.error){$('gate').innerHTML='<p>Não foi possível carregar: '+esc((v.error||p.error).message)+'</p>';return}
+  rows=v.data;perfis=p.data;$('gate').hidden=true;$('app').hidden=false;
+  const segs=[...new Set(perfis.map(x=>x.segmento).filter(Boolean))].sort();
+  $('fseg').innerHTML='<option value="">Todos os segmentos</option>'+segs.map(s=>'<option>'+esc(s)+'</option>').join('');
+  draw();
+ }
+ function filtered(){
+  const q=$('q').value.trim().toLowerCase(),seg=$('fseg').value,blk=+$('fblk').value,del=$('fdel').checked;
+  return rows.filter(r=>(del||!r.apagado_em)&&(!seg||r.segmento===seg)&&(r.blocos_preenchidos>=blk)&&(!q||[r.professor,r.email,r.planejamento,r.serie,r.disciplina,r.disciplinas,r.b1_problema,r.b4_desafio,r.b5_solucao].join(' ').toLowerCase().includes(q)))
+   .sort((a,b)=>{const x=a[sortK],y=b[sortK];return (x==null?'':x)>(y==null?'':y)?sortD:(x==null?'':x)<(y==null?'':y)?-sortD:0});
+ }
+ function draw(){
+  const live=rows.filter(r=>!r.apagado_em);const comPlano=new Set(live.filter(r=>r.blocos_preenchidos>0||r.n_problemas_levantados>0).map(r=>r.email));
+  const full=live.filter(r=>r.blocos_preenchidos===8).length;const avg=live.length?(live.reduce((a,r)=>a+r.blocos_preenchidos,0)/live.length):0;
+  $('stats').innerHTML=[[perfis.length,'professores cadastrados'],[comPlano.size,'já começaram um planejamento'],[live.length,'planejamentos'],[full,'canvas completos (8 de 8)'],[avg.toFixed(1).replace('.',','),'blocos preenchidos, em média']].map(s=>'<div class="st"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('');
+  const bySeg={};perfis.forEach(p=>{const k=p.segmento||'Sem segmento';bySeg[k]=(bySeg[k]||0)+1});
+  const byBlk=Array(9).fill(0);live.forEach(r=>byBlk[r.blocos_preenchidos]++);
+  const mx1=Math.max(1,...Object.values(bySeg)),mx2=Math.max(1,...byBlk);
+  $('bars').innerHTML='<div><h3>Professores por segmento</h3>'+Object.entries(bySeg).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'<div class="bar"><span>'+esc(k)+'</span><span class="t"><i style="width:'+(n/mx1*100)+'%"></i></span><em>'+n+'</em></div>').join('')+'</div>'+
+   '<div><h3>Andamento do canvas (blocos preenchidos)</h3>'+byBlk.map((n,i)=>'<div class="bar"><span>'+i+' de 8 blocos</span><span class="t"><i style="width:'+(n/mx2*100)+'%"></i></span><em>'+n+'</em></div>').join('')+'</div>';
+  const f=filtered();
+  $('tb').innerHTML=f.length?f.map(r=>'<tr class="r" data-id="'+r.id+'"><td><b>'+esc(r.professor)+'</b><br><span class="small muted">'+esc(r.email)+'</span></td><td>'+esc(r.segmento)+'</td><td>'+esc(r.planejamento)+(r.apagado_em?' <span class="pill del">apagado</span>':'')+'</td><td>'+esc(r.serie)+'</td><td>'+esc(r.disciplina||r.disciplinas)+'</td><td class="small">'+esc((r.b1_problema||'').slice(0,140))+'</td><td>'+dots(r.blocos_preenchidos)+'</td><td class="small">'+fmt(r.atualizado_em)+'</td></tr>').join(''):'<tr><td colspan="8" class="empty">Nenhum planejamento com esses filtros.</td></tr>';
+  const sem=perfis.filter(p=>!rows.some(r=>r.email===p.email&&!r.apagado_em));
+  $('semplano').textContent=sem.length?'Cadastrados ainda sem planejamento salvo: '+sem.map(p=>p.nome).join(', ')+'.':'';
+ }
+ async function open(id){
+  const r=rows.find(x=>x.id===id);if(!r)return;
+  $('det').innerHTML='<p>Carregando…</p>';show(true);
+  const [d,vs]=await Promise.all([sb.from('pa_planejamentos').select('dados').eq('id',id).single(),sb.from('pa_versoes').select('salvo_em,blocos_preenchidos').eq('planejamento_id',id).order('salvo_em')]);
+  if(d.error){$('det').innerHTML='<p>Erro: '+esc(d.error.message)+'</p>';return}
+  const p=d.data.dados||{},cv=p.canvas||{},fi=p.ficha||{};
+  let h='<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn g" type="button" onclick="window.print()">Imprimir</button><button class="btn" type="button" id="dx">Fechar</button></div>';
+  h+='<span class="kick">'+esc(r.segmento||'')+'</span><h2>'+esc(r.planejamento)+'</h2><p class="muted" style="margin:0">'+esc(r.professor)+' · '+esc(r.email)+(r.serie?' · '+esc(r.serie):'')+' · atualizado '+fmt(r.atualizado_em)+'</p>';
+  h+='<div class="cv">'+BL.map((t,i)=>{const v=(cv['b'+(i+1)]||'').trim();return '<div class="b'+(v?'':' e')+'"><small>'+(i+1)+' · '+t+'</small><p>'+(v?esc(v):'<span class="muted">vazio</span>')+'</p></div>'}).join('')+'</div>';
+  const ff=FICHA.filter(([k])=>String(fi[k]||'').trim());
+  if(ff.length)h+='<div class="sec"><h4>Folha 6 · Minha aula</h4><dl>'+ff.map(([k,l])=>'<dt>'+l+'</dt><dd>'+esc(fi[k])+'</dd>').join('')+'</dl></div>';
+  const notes=(p.f1&&p.f1.notes)||[];if(notes.length)h+='<div class="sec"><h4>Folha 1 · Problemas levantados ('+notes.length+')</h4><ul>'+notes.slice().sort((a,b)=>(b.v||0)-(a.v||0)).map(n=>'<li>'+esc(n.t)+(n.v?' <span class="pill">'+n.v+' votos</span>':'')+'</li>').join('')+'</ul></div>';
+  const f2=p.f2||{};const q2=[['pensa','Pensa e sente'],['ouve','Ouve'],['ve','Vê'],['faz','Fala e faz'],['dores','Dores'],['ganhos','Ganhos']].filter(([k])=>(f2[k]||[]).length);
+  if(q2.length)h+='<div class="sec"><h4>Folha 2 · Mapa de empatia</h4><dl>'+q2.map(([k,l])=>'<dt>'+l+'</dt><dd>'+f2[k].map(x=>esc(x.t||x)).join(' · ')+'</dd>').join('')+'</dl></div>';
+  const f3=p.f3||{};const ws=(f3.w||[]).filter(Boolean);if(ws.length||f3.desafio)h+='<div class="sec"><h4>Folha 3 · Porquês e desafio</h4><ul>'+ws.map((w,i)=>'<li>Por quê '+(i+1)+': '+esc(w)+'</li>').join('')+(f3.desafio?'<li><b>Desafio:</b> '+esc(f3.desafio)+'</li>':'')+'</ul></div>';
+  const id4=(p.f4&&p.f4.ideias)||[];if(id4.length)h+='<div class="sec"><h4>Folha 4 · Ideias ('+id4.length+')</h4><ul>'+id4.map(x=>'<li>'+esc(x.t||x)+'</li>').join('')+'</ul>'+(p.f4.sol?'<p style="margin:6px 0 0"><b>Escolhida:</b> '+esc(p.f4.sol)+'</p>':'')+'</div>';
+  const v=vs.data||[];if(v.length)h+='<div class="sec"><h4>Evolução ('+v.length+' registros)</h4><ul>'+v.map(x=>'<li>'+fmt(x.salvo_em)+' · '+x.blocos_preenchidos+' de 8 blocos</li>').join('')+'</ul></div>';
+  $('det').innerHTML=h;$('dx').onclick=()=>show(false);
+ }
+ function show(on){$('det').classList.toggle('on',on);$('scrim').classList.toggle('on',on);$('det').setAttribute('aria-hidden',!on)}
+ function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},500)}
+ const stamp=()=>new Date().toISOString().slice(0,10);
+ $('csv').onclick=()=>{const f=filtered();if(!f.length)return;const cols=Object.keys(f[0]).filter(k=>k!=='id');const cell=v=>{v=v==null?'':String(v);return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  download('planejamentos-'+stamp()+'.csv','\ufeff'+cols.join(';')+'\n'+f.map(r=>cols.map(c=>cell(r[c])).join(';')).join('\n'),'text/csv;charset=utf-8')};
+ $('json').onclick=async()=>{const r=await sb.from('pa_planejamentos').select('*').limit(5000);if(r.error)return alert(r.error.message);download('planejamentos-completo-'+stamp()+'.json',JSON.stringify({exportado:new Date().toISOString(),perfis,planejamentos:r.data},null,1),'application/json')};
+ $('reload').onclick=load;
+ ['q','fseg','fblk','fdel'].forEach(id=>$(id).addEventListener('input',draw));
+ document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:1;sortK=k;draw()});
+ $('tb').addEventListener('click',e=>{const tr=e.target.closest('tr.r');if(tr)open(tr.dataset.id)});
+ $('scrim').onclick=()=>show(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
+ init();
+})();
+</script>
+</body>
+</html>

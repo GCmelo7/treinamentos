@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e6">
+<meta name="robots" content="noindex">
+<title>Entrar · Planejar aulas como designer</title>
+<script src="config.js?v=1"></script>
+<script src="supabase.min.js?v=1"></script>
+<style>
+@font-face{font-family:'Jak';src:url(jak.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--ink:#0c2230;--dk:#0a202a;--mute:#56696a;--line:#d9d3c4;--paper:#f4f0e6;--card:#fffdf8;--lime:#c8f26b;--lime2:#e3f9b0;--teal2:#c9f1ec;--red:#b5452f}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Jak',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:14px 18px;max-width:1100px;width:100%;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.brand svg{width:38px;height:38px;flex:none}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}.brand b{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.wrap{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;max-width:1100px;width:100%;margin:0 auto;padding:10px 18px 40px}
+.kick{display:inline-flex;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;background:var(--lime);color:var(--dk);border-radius:99px;padding:5px 12px;margin:0 0 14px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.02;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+.mk{background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%);padding:0 .08em}
+.lead{font-size:17px;color:var(--mute);max-width:470px;margin:0 0 22px}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:470px}
+.pts li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.pts i{flex:none;width:26px;height:26px;border-radius:8px;background:var(--dk);color:var(--lime);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(12,34,48,.06),0 14px 40px -14px rgba(12,34,48,.28);padding:26px 24px;position:relative}
+.card:before{content:"";position:absolute;top:-11px;left:50%;width:110px;height:24px;transform:translateX(-50%) rotate(-2deg);background:rgba(214,200,160,.62)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#ece6d7;border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs button{border:0;background:transparent;font:inherit;font-weight:800;font-size:14px;color:var(--mute);padding:10px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--dk);color:var(--lime)}
+h2{font-size:22px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:14px;margin:0 0 6px}
+label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+.opt{font-weight:500;color:var(--mute)}
+.in{position:relative}
+input[type=text],input[type=email],input[type=password],select{width:100%;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--dk);box-shadow:0 0 0 3px var(--lime2)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;padding:6px 8px;text-decoration:underline}
+.hint{font-size:12px;color:var(--mute);margin-top:5px}
+.lgpd{margin:16px 0 0;background:var(--teal2);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5}
+.lgpd b{display:block;margin-bottom:4px}
+.lgpd details{margin-top:6px}.lgpd summary{cursor:pointer;font-weight:700;font-size:12.5px}
+.lgpd ul{margin:6px 0 0;padding-left:18px}.lgpd li{margin:3px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:12px 0 0;font-weight:600}
+.chk input{margin-top:2px;width:19px;height:19px;accent-color:var(--dk);flex:none}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:18px;border:0;border-radius:12px;background:var(--lime);color:var(--dk);font:inherit;font-size:16px;font-weight:800;padding:14px;cursor:pointer;box-shadow:inset 0 0 0 2px var(--dk),4px 4px 0 var(--dk);transition:transform .08s,box-shadow .08s;text-decoration:none}
+.btn:active{transform:translate(3px,3px);box-shadow:inset 0 0 0 2px var(--dk),1px 1px 0 var(--dk)}.btn:disabled{opacity:.6;cursor:wait}
+.link{display:inline-block;margin-top:14px;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;padding:0;text-decoration:underline}
+.msg{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;margin-top:16px;font-weight:600}
+.msg.err{background:#f8e1da;color:var(--red)}.msg.ok{background:var(--lime2);color:var(--dk)}
+.foot{font-size:12px;color:var(--mute);text-align:center;padding:0 18px 26px}
+.off{margin-top:14px;font-size:12.5px;color:var(--mute);text-align:center}
+[hidden]{display:none!important}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;gap:22px;padding-top:0}.pts,.lead{display:none}h1{font-size:30px;margin-bottom:6px}.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="entrar.html" aria-label="Planejar aulas como designer">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0a202a"/><path d="M5 20l8-8 8 8-8 8z" fill="none" stroke="#c8f26b" stroke-width="2.2"/><path d="M19 20l8-8 8 8-8 8z" fill="#c8f26b"/></svg>
+  <span><small>Guia da oficina</small><b>Planejar aulas como designer</b></span>
+ </a>
+</header>
+<div class="wrap">
+ <section aria-label="Sobre">
+  <span class="kick">Sua área do professor</span>
+  <h1>Seu planejamento <span class="mk">salvo e com você.</span></h1>
+  <p class="lead">O mesmo guia da oficina, agora com conta. Tudo o que você preencher é salvo automaticamente e acompanha você no celular e no computador.</p>
+  <ul class="pts">
+   <li><i>1</i><span>Crie seu acesso com nome, e-mail e senha.</span></li>
+   <li><i>2</i><span>Preencha as folhas e o canvas. O salvamento é automático.</span></li>
+   <li><i>3</i><span>Volte em fevereiro e continue de onde parou.</span></li>
+  </ul>
+ </section>
+ <main>
+  <div class="card">
+   <div id="local" hidden>
+    <h2>Modo local</h2>
+    <p class="sub">A conta ainda não está ligada. Você pode usar o guia normalmente, e tudo fica salvo só neste aparelho.</p>
+    <a class="btn" href="index.html">Abrir o guia</a>
+   </div>
+   <div id="auth">
+    <div class="tabs" role="tablist" id="tabs">
+     <button type="button" role="tab" id="t-up" aria-selected="true">Criar acesso</button>
+     <button type="button" role="tab" id="t-in" aria-selected="false">Entrar</button>
+    </div>
+
+    <form id="f-up" novalidate>
+     <h2>Crie seu acesso</h2>
+     <p class="sub">Leva menos de um minuto.</p>
+     <label class="f" for="up-nome">Nome completo</label>
+     <input id="up-nome" type="text" autocomplete="name" required>
+     <label class="f" for="up-email">E-mail</label>
+     <input id="up-email" type="email" autocomplete="email" inputmode="email" required>
+     <label class="f" for="up-pass">Crie uma senha</label>
+     <div class="in"><input id="up-pass" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eye" data-eye="up-pass">Mostrar</button></div>
+     <div class="hint">Mínimo de 6 caracteres.</div>
+     <div data-perfil>
+      <label class="f" for="up-seg">Em que segmento você dá aula?</label>
+      <select id="up-seg" required>
+       <option value="">Escolha</option>
+       <option>Educação Infantil</option><option>Ensino Fundamental I</option><option>Ensino Fundamental II</option><option>Ensino Médio</option><option>Mais de um segmento</option><option>Coordenação ou gestão</option>
+      </select>
+      <label class="f" for="up-disc">Disciplina(s) <span class="opt">· opcional</span></label>
+      <input id="up-disc" type="text" placeholder="ex.: Matemática, Ciências" autocomplete="off">
+      <div class="lgpd" id="lgpd">
+       <b>Quem vai ver o que você escrever</b>
+       <span id="lgpd-txt"></span>
+       <details><summary>Detalhes sobre seus dados (LGPD)</summary>
+        <ul>
+         <li><b style="display:inline">O que guardamos:</b> nome, e-mail, segmento, disciplinas e os planejamentos que você fizer aqui, incluindo versões anteriores, para acompanhar a evolução.</li>
+         <li><b style="display:inline">Para quê:</b> acompanhar a formação, apoiar o planejamento das aulas e melhorar a oficina. Qualquer uso fora do colégio será só de forma anônima e agregada.</li>
+         <li><b style="display:inline">Base legal:</b> o seu consentimento (LGPD, art. 7º, I), que você pode retirar quando quiser.</li>
+         <li><b style="display:inline">Seus direitos:</b> pedir uma cópia, a correção ou a exclusão dos seus dados, pela coordenação do colégio ou com o facilitador da oficina.</li>
+         <li><b style="display:inline">Segurança:</b> acesso com senha; cada professor só vê o que é seu.</li>
+        </ul>
+       </details>
+      </div>
+      <label class="chk"><input type="checkbox" id="up-ok" required><span>Li e concordo. Não vou registrar nomes, fotos ou dados pessoais de alunos.</span></label>
+     </div>
+     <button class="btn" type="submit" id="up-btn">Criar acesso e começar</button>
+    </form>
+
+    <form id="f-in" novalidate hidden>
+     <h2>Bem-vindo de volta</h2>
+     <p class="sub">Entre para continuar de onde parou.</p>
+     <label class="f" for="in-email">E-mail</label>
+     <input id="in-email" type="email" autocomplete="email" inputmode="email" required>
+     <label class="f" for="in-pass">Senha</label>
+     <div class="in"><input id="in-pass" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="in-pass">Mostrar</button></div>
+     <button class="btn" type="submit">Entrar</button>
+     <button class="link" type="button" id="go-reset">Esqueci minha senha</button>
+    </form>
+
+    <form id="f-reset" novalidate hidden>
+     <h2>Recuperar senha</h2>
+     <p class="sub">Informe seu e-mail. Enviaremos um link para criar uma nova senha.</p>
+     <label class="f" for="rs-email">E-mail</label>
+     <input id="rs-email" type="email" autocomplete="email" inputmode="email" required>
+     <button class="btn" type="submit">Enviar link</button>
+     <button class="link" type="button" id="back-in">Voltar para Entrar</button>
+    </form>
+
+    <form id="f-new" novalidate hidden>
+     <h2>Nova senha</h2>
+     <label class="f" for="nw-pass">Nova senha</label>
+     <div class="in"><input id="nw-pass" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eye" data-eye="nw-pass">Mostrar</button></div>
+     <div class="hint">Mínimo de 6 caracteres.</div>
+     <button class="btn" type="submit">Salvar e entrar</button>
+    </form>
+
+    <div id="msg" class="msg" role="status" aria-live="polite" hidden></div>
+    <p class="off" id="offmsg" hidden>Sem internet agora. Para não parar a oficina, use o arquivo do guia que funciona offline.</p>
+   </div>
+  </div>
+ </main>
+</div>
+<p class="foot">Guia e plataforma desenvolvidos por Gabriel Melo · Oficina Planejar aulas como designer</p>
+<script>
+(function(){
+ const C=window.GUIA_CONFIG||{};const $=id=>document.getElementById(id);
+ const ON=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase);
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ $('lgpd-txt').innerHTML='Seus planejamentos ficam guardados na sua conta e podem ser vistos pela <b style="display:inline">coordenação pedagógica'+(C.ESCOLA_NOME?' do '+esc(C.ESCOLA_NOME):' do colégio')+'</b> e por <b style="display:inline">'+esc(C.FACILITADOR||'o facilitador')+'</b>, facilitador da oficina. Não coletamos dados de alunos.';
+ if(!ON){$('auth').hidden=true;$('local').hidden=false;return}
+ const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'gpa-auth'}});
+ const q=new URLSearchParams(location.search);
+ let next=q.get('next')||'index.html';if(!/^index\.html(#[\w-]*)?$/.test(next))next='index.html';
+ const perfilMode=q.get('perfil')==='1';
+ const forms=['f-in','f-up','f-reset','f-new'];
+ function show(id){forms.forEach(f=>$(f).hidden=f!==id);$('t-in').setAttribute('aria-selected',id==='f-in');$('t-up').setAttribute('aria-selected',id==='f-up');$('tabs').hidden=(id==='f-new'||perfilMode);msg();const first=$(id).querySelector('input:not([type=checkbox]),select');if(first)setTimeout(()=>first.focus(),30)}
+ function msg(t,kind){const m=$('msg');if(!t){m.hidden=true;return}m.hidden=false;m.className='msg '+(kind||'err');m.textContent=t}
+ function busy(f,on){const b=$(f).querySelector('.btn');b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.textContent=on?'Aguarde…':b.dataset.t}
+ function tr(e){const s=(e&&(e.message||e.error_description))||'';
+  if(/invalid login/i.test(s))return'E-mail ou senha incorretos.';
+  if(/already registered|already been registered|exists/i.test(s))return'Este e-mail já tem cadastro. Use a aba Entrar.';
+  if(/at least 6|password.*short|weak/i.test(s))return'A senha precisa ter pelo menos 6 caracteres.';
+  if(/not confirmed/i.test(s))return'Confirme seu e-mail pelo link que enviamos antes de entrar. Confira também o spam.';
+  if(/rate limit|too many|security purposes/i.test(s))return'Muitas tentativas seguidas. Aguarde um minuto e tente de novo.';
+  if(/invalid.*email|email.*invalid/i.test(s))return'Confira o e-mail digitado.';
+  if(/fetch|network|Failed/i.test(s)){$('offmsg').hidden=false;return'Sem conexão com a internet. Tente de novo em instantes.'}
+  return'Não foi possível concluir. Tente de novo.'}
+ const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+ document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye);const s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Ocultar':'Mostrar'});
+ $('t-in').onclick=()=>show('f-in');$('t-up').onclick=()=>show('f-up');
+ $('go-reset').onclick=()=>{$('rs-email').value=$('in-email').value;show('f-reset')};$('back-in').onclick=()=>show('f-in');
+ function perfilRow(u,extra){return Object.assign({user_id:u.id,nome:extra.nome,email:u.email,escola_id:C.ESCOLA_ID||null,oficina_id:C.OFICINA_ID||null,segmento:extra.segmento||null,disciplinas:extra.disciplinas||null,consentimento_em:extra.consentimento_em,consentimento_versao:C.CONSENTIMENTO_VERSAO||'1'})}
+ function readPerfil(){return{nome:$('up-nome').value.trim().replace(/\s+/g,' '),segmento:$('up-seg').value,disciplinas:$('up-disc').value.trim(),consentimento_em:new Date().toISOString()}}
+ function checkPerfil(p){if(p.nome.length<3)return'Digite seu nome completo.';if(!p.segmento)return'Escolha o seu segmento.';if(!$('up-ok').checked)return'Para continuar, marque a concordância com o uso dos dados.';return''}
+ $('f-in').onsubmit=async e=>{e.preventDefault();const email=$('in-email').value.trim(),password=$('in-pass').value;
+  if(!okEmail(email))return msg('Digite um e-mail válido.');if(!password)return msg('Digite sua senha.');
+  busy('f-in',true);const {error}=await sb.auth.signInWithPassword({email,password});busy('f-in',false);
+  if(error)return msg(tr(error));location.href=next};
+ $('f-up').onsubmit=async e=>{e.preventDefault();const p=readPerfil();
+  if(perfilMode){const err=checkPerfil(p);if(err)return msg(err);busy('f-up',true);const {data:{user}}=await sb.auth.getUser();if(!user){busy('f-up',false);location.replace('entrar.html');return}
+   const {error}=await sb.from('pa_perfis').upsert(perfilRow(user,p),{onConflict:'user_id'});busy('f-up',false);if(error)return msg(tr(error));location.href=next;return}
+  const email=$('up-email').value.trim(),password=$('up-pass').value;
+  if(p.nome.length<3)return msg('Digite seu nome completo.');if(!okEmail(email))return msg('Digite um e-mail válido.');
+  if(password.length<6)return msg('A senha precisa ter pelo menos 6 caracteres.');const err=checkPerfil(p);if(err)return msg(err);
+  busy('f-up',true);
+  const md=Object.assign({},p,{escola_id:C.ESCOLA_ID,oficina_id:C.OFICINA_ID,consentimento_versao:C.CONSENTIMENTO_VERSAO});
+  const {data,error}=await sb.auth.signUp({email,password,options:{data:md,emailRedirectTo:location.href.split('?')[0].split('#')[0]}});
+  if(error){busy('f-up',false);return msg(tr(error))}
+  if(data&&data.user&&data.user.identities&&data.user.identities.length===0){busy('f-up',false);return msg('Este e-mail já tem cadastro. Use a aba Entrar.')}
+  if(data.session){const r=await sb.from('pa_perfis').upsert(perfilRow(data.user,p),{onConflict:'user_id'});busy('f-up',false);if(r.error)console.warn(r.error);location.href=next;return}
+  busy('f-up',false);show('f-in');$('in-email').value=email;msg('Cadastro feito! Enviamos um link de confirmação para '+email+'. Abra o e-mail, confirme e depois entre aqui.','ok')};
+ $('f-reset').onsubmit=async e=>{e.preventDefault();const email=$('rs-email').value.trim();if(!okEmail(email))return msg('Digite um e-mail válido.');
+  busy('f-reset',true);const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('?')[0].split('#')[0]});busy('f-reset',false);
+  if(error)return msg(tr(error));msg('Se esse e-mail tiver cadastro, o link chega em alguns minutos. Confira também o spam.','ok')};
+ $('f-new').onsubmit=async e=>{e.preventDefault();const password=$('nw-pass').value;if(password.length<6)return msg('A senha precisa ter pelo menos 6 caracteres.');
+  busy('f-new',true);const {error}=await sb.auth.updateUser({password});busy('f-new',false);if(error)return msg(tr(error));
+  msg('Senha alterada. Entrando…','ok');setTimeout(()=>location.href='index.html',700)};
+ let recovering=/type=recovery/.test(location.hash);
+ sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;show('f-new')}});
+ sb.auth.getSession().then(({data})=>{const s=data&&data.session;
+  if(recovering){show('f-new');return}
+  if(perfilMode&&s){document.querySelectorAll('#f-up .in, #f-up [for=up-email], #f-up [for=up-pass], #up-email, #up-pass, #f-up .hint').forEach(el=>el.hidden=true);
+   $('f-up').querySelector('h2').textContent='Complete seu cadastro';$('f-up').querySelector('.sub').textContent='Falta pouco: confirme seus dados para abrir o guia.';$('up-btn').textContent='Salvar e abrir o guia';
+   const md=s.user.user_metadata||{};$('up-nome').value=md.nome||'';show('f-up');return}
+  if(s){location.replace(next);return}
+  let known=false;try{known=!!(localStorage.getItem('gpa__meta')||localStorage.getItem('gpa__known'))}catch(_){}
+  show(q.get('modo')==='entrar'||known?'f-in':'f-up')});
+})();
+</script>
+</body>
+</html>
