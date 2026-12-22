@@ -29,8 +29,6 @@ def rep(s, a, b, label):
 js = rep(js, "boot();\n})();", "(window.GuiaSync?window.GuiaSync.onReady(boot):boot());\n})();", 'boot')
 # expõe sheet/toast para o botão "Minha conta"
 js = rep(js, "window.__guia={get S(){return S},render,P,", "window.__guia={get S(){return S},render,P,sheet,closeSheet,toast,", '__guia')
-# crédito "Plataforma desenvolvida por Gabriel Melo" no fim do índice lateral
-js = rep(js, "'</nav>';$('#dnav').innerHTML=navHTML();", "'</nav>'+(window.GuiaSync&&window.GuiaSync.credit?window.GuiaSync.credit():'');$('#dnav').innerHTML=navHTML();", 'updNav')
 # 3. indicador de salvamento
 js = rep(js, "function showSave(){const el=$('#save');", "function showSave(){if(window.GuiaSync&&window.GuiaSync.on){window.GuiaSync.paint();return}const el=$('#save');", 'showSave')
 # 4. frases sobre privacidade e armazenamento
@@ -45,7 +43,7 @@ js = rep(js, 'Tudo fica salvo neste aparelho.', 'Tudo fica salvo na sua conta.',
 # 1. scripts da versão online
 shell = rep(shell, '<style>{{CSS}}</style>',
   '<meta name="robots" content="noindex">\n<style>{{CSS}}</style>\n'
-  '<script src="config.js?v=4"></script>\n<script src="supabase.min.js?v=4"></script>\n<script src="sync.js?v=4"></script>', 'head')
+  '<script src="config.js?v=5"></script>\n<script src="supabase.min.js?v=5"></script>\n<script src="sync.js?v=5"></script>', 'head')
 
 html = shell.replace('{{CSS}}', css).replace('{{JS}}', js.replace('</script', '<\\/script'))
 open(os.path.join(out, 'index.html'), 'w').write(html)

@@ -728,10 +728,16 @@ main{padding-bottom:calc(150px + var(--safe-b))}
 .fabp b{font-weight:700}
 @media (max-width:520px){.fabp b{display:none}.fabp small{font-size:11px;letter-spacing:.06em;opacity:1}.fabp{padding:10px 14px 10px 8px}.fab{max-width:calc(100vw - 130px)}}
 @media (min-width:1000px){.fabp{left:294px;bottom:24px}}
+
+/* crédito */
+.cred{margin:26px 0 0;padding:2px 0 2px 14px;border-left:4px solid var(--lime);max-width:46ch;font-size:14px;line-height:1.5}
+.cred b{display:block;font-size:15px}.cred p{margin:4px 0 6px;color:var(--mute)}
+.cred a{color:var(--ink);font-weight:800;text-underline-offset:3px}.cred .cta{display:inline-flex;align-items:center;gap:6px;min-height:32px}.cred .cta svg{width:15px;height:15px}
+.cred-s{font-size:12px;line-height:1.5;color:var(--mute);margin:18px 12px 8px}.cred-s a{color:var(--ink);font-weight:800}
 </style>
-<script src="config.js?v=4"></script>
-<script src="supabase.min.js?v=4"></script>
-<script src="sync.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="supabase.min.js?v=5"></script>
+<script src="sync.js?v=5"></script>
 </head>
 <body>
 <a class="sr" href="#view">Pular para o conteúdo</a>
@@ -944,7 +950,11 @@ function navHTML(){
   h+=`<a href="#${v.id}" data-v="${v.id}"><span class="dot">${v.n?v.n:ic(v.i)}</span><span>${esc(v.s||v.t)}${v.ph!=null?'<br><span class="muted small">'+PHASES[v.ph]+'</span>':''}</span>${f?'<span class="fill">'+f+'</span>':''}</a>`});
  return h+'</div>';
 }
-function updNav(){$('#side').innerHTML='<nav class="nav" aria-label="Seções">'+navHTML()+'</nav>'+(window.GuiaSync&&window.GuiaSync.credit?window.GuiaSync.credit():'');$('#dnav').innerHTML=navHTML();markNav()}
+const LKD='https://www.linkedin.com/in/gabriel-cmelo/';
+function credito(full){return full
+ ?`<aside class="cred" aria-label="Quem criou esta plataforma"><b>Idealizada e desenvolvida por <a href="${LKD}" target="_blank" rel="noopener">Gabriel Melo</a></b><p>Mestre em Design pela CESAR School. Criei esta plataforma para a boa ideia de aula não se perder: ela vira plano, fica guardada e volta com você para a sala.</p><a class="cta" href="${LKD}" target="_blank" rel="noopener">Vamos conversar no LinkedIn ${ic('next')}</a></aside>`
+ :`<p class="cred-s">Plataforma idealizada e desenvolvida por <a href="${LKD}" target="_blank" rel="noopener">Gabriel Melo</a>. Design a serviço de quem ensina.</p>`}
+function updNav(){$('#side').innerHTML='<nav class="nav" aria-label="Seções">'+navHTML()+'</nav>'+credito();$('#dnav').innerHTML=navHTML()+credito();markNav()}
 function markNav(){const v=cur();const fs=['f1','f2','f3','f4','f5','canvas','ficha','imprimir'],ia=['prompt','arsenal'];const bf=$('[data-act="sheetF"]'),bi=$('[data-act="sheetIA"]');if(bf)fs.includes(v)?bf.setAttribute('aria-current','page'):bf.removeAttribute('aria-current');if(bi)ia.includes(v)?bi.setAttribute('aria-current','page'):bi.removeAttribute('aria-current');$$('[data-v]').forEach(a=>{a.getAttribute('data-v')===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 let PEND='';function go(v,a){PEND=a||'';if(cur()===v&&location.hash){render()}else location.hash='#'+v}
 const cur=()=>{const h=(location.hash||'#inicio').slice(1).split('?')[0];return VIEWS.some(v=>v.id===h)?h:'inicio'};
@@ -1001,7 +1011,7 @@ V.inicio=()=>{
    <h1 class="h">Planejar aulas<br><span class="mk">como designer.</span></h1>
    <p class="lead" style="margin-bottom:24px">O aluno no centro. O conteúdo no alvo. Este é o guia da oficina: os conceitos, as ferramentas do papel e a IA com método, para preencher hoje e usar o ano inteiro.</p>
    <div class="row"><a class="btn l xl" href="#conceitos">Começar ${ic('next')}</a>${started?`<a class="btn o" href="#canvas">Continuar: ${esc(p.nome)} (${fc}/8)</a>`:''}</div>
-   <p class="small muted" style="margin:18px 0 0">Gabriel Melo</p>
+   ${credito(true)}
   </div>
   <div class="im" role="img" aria-label="Ilustração: post-its formando dois diamantes numa parede"><span class="cap">Ilustração</span></div>
  </section>
