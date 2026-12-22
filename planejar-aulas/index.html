@@ -724,10 +724,14 @@ body:has(.drawer.on) .fab,body:has(.sheet.on) .fab{opacity:0;pointer-events:none
 body:has(input:focus,textarea:focus,[contenteditable]:focus) .fab{opacity:0;pointer-events:none}
 main{padding-bottom:calc(150px + var(--safe-b))}
 @media (min-width:1000px){main{padding-bottom:110px}}
+.fabp{right:auto;left:12px;background:rgba(255,253,248,.96);padding:6px 14px 6px 8px;box-shadow:inset 0 0 0 1.5px var(--dk);max-width:min(36vw,240px)}
+.fabp b{font-weight:700}
+@media (max-width:520px){.fabp b{display:none}.fabp small{font-size:11px;letter-spacing:.06em;opacity:1}.fabp{padding:10px 14px 10px 8px}.fab{max-width:calc(100vw - 130px)}}
+@media (min-width:1000px){.fabp{left:294px;bottom:24px}}
 </style>
-<script src="config.js?v=3"></script>
-<script src="supabase.min.js?v=3"></script>
-<script src="sync.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="supabase.min.js?v=4"></script>
+<script src="sync.js?v=4"></script>
 </head>
 <body>
 <a class="sr" href="#view">Pular para o conteúdo</a>
@@ -755,6 +759,7 @@ main{padding-bottom:calc(150px + var(--safe-b))}
  <a href="#canvas" data-v="canvas"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg>Canvas</a>
  <button type="button" data-act="sheetIA"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg>IA</button>
 </nav>
+<a class="fab fabp" id="fabp" href="#inicio" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span><small>Voltar</small><b></b></span></a>
 <a class="fab" id="fab" href="#conceitos" hidden><span><small>Próximo</small><b></b></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
 <div class="scrim" id="scrim" data-act="closemenu"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Índice">
@@ -2063,8 +2068,8 @@ function render(keep){
 window.addEventListener('hashchange',()=>{render();openDrawer(false);closeSheet()});
 /* botão flutuante de próximo passo */
 let fabIO=null;
-function updFab(v){const f=$('#fab');if(!f)return;const n=nextOf(v);if(!n||v==='inicio'){f.hidden=true;return}const nv=VIEWS.find(x=>x.id===n);f.href='#'+n;f.querySelector('b').textContent=nv.s||nv.t;f.querySelector('small').textContent='Próximo · '+(ORDER.indexOf(v)+1)+'/'+ORDER.length;f.hidden=false;f.classList.remove('off');
- if(fabIO)fabIO.disconnect();const fn=$('#view .foot-nav');if(fn&&'IntersectionObserver' in window){fabIO=new IntersectionObserver(es=>{f.classList.toggle('off',es.some(e=>e.isIntersecting))},{rootMargin:'0px 0px -40px 0px'});fabIO.observe(fn)}}
+function updFab(v){const fp=$('#fabp');if(fp){const pv=prevOf(v);if(!pv||v==='inicio'){fp.hidden=true}else{const pw=VIEWS.find(x=>x.id===pv);fp.href='#'+pv;fp.querySelector('b').textContent=pw.s||pw.t;fp.setAttribute('aria-label','Voltar para '+(pw.s||pw.t));fp.hidden=false;fp.classList.remove('off')}}const f=$('#fab');if(!f)return;const n=nextOf(v);if(!n||v==='inicio'){f.hidden=true;return}const nv=VIEWS.find(x=>x.id===n);f.href='#'+n;f.querySelector('b').textContent=nv.s||nv.t;f.querySelector('small').textContent='Próximo · '+(ORDER.indexOf(v)+1)+'/'+ORDER.length;f.hidden=false;f.classList.remove('off');
+ if(fabIO)fabIO.disconnect();const fn=$('#view .foot-nav');if(fn&&'IntersectionObserver' in window){fabIO=new IntersectionObserver(es=>{const on=es.some(e=>e.isIntersecting);f.classList.toggle('off',on);if(fp)fp.classList.toggle('off',on)},{rootMargin:'0px 0px -40px 0px'});fabIO.observe(fn)}}
 function navSheet(kind){const L=kind==='ia'?[['prompt','Montador PROMPT','Cartões da oficina D1, F1, G1, E1, M1 e o montador'],['arsenal','Arsenal de prompts','30 prompts prontos para copiar']]:[['f1','Folha 1 · Chuva de problemas','Descobrir'],['f2','Folha 2 · Mapa de empatia','Descobrir'],['f3','Folha 3 · Porquês e desafio','Definir'],['f4','Folha 4 · Ideias e matriz','Desenvolver'],['f5','Folha 5 · A aula e a evidência','Entregar'],['canvas','Canvas de planejamento','Os 8 blocos'],['ficha','Folha 6 · Minha aula','Ficha individual'],['imprimir','Materiais para imprimir','Em branco ou preenchidos']];
  sheet(`<h3>${kind==='ia'?'IA com método':'Folhas e canvas'}</h3><nav class="slist">${L.map(x=>`<a href="#${x[0]}" class="${cur()===x[0]?'on':''}"><b>${x[1]}</b><span>${x[2]}</span>${ic('next')}</a>`).join('')}</nav>`)}
 
