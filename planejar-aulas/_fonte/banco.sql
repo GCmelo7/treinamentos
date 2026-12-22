@@ -222,3 +222,10 @@ insert into public.pa_oficinas (id, escola_id, nome, inicio, fim)
 --   insert into public.pa_admins (user_id, escola_id, papel)
 --   select id, 'colegio-visao', 'coordenacao' from auth.users where email = 'EMAIL-DA-COORDENACAO'
 --   on conflict (user_id) do update set escola_id = excluded.escola_id, papel = excluded.papel;
+
+-- ---------- 11. Ajustes de segurança (avisos do Security Advisor) ----------
+alter function public.pa_perfil_antes() set search_path = public;
+revoke execute on function public.pa_is_admin(text) from public, anon;
+grant execute on function public.pa_is_admin(text) to authenticated;
+revoke execute on function public.pa_planejamento_antes() from public, anon, authenticated;
+revoke execute on function public.pa_planejamento_versao() from public, anon, authenticated;
